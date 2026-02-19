@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>За теб 💌</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&display=swap');
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    min-height: 100vh;
+    background: #0a0a0f;
+    overflow: hidden;
+    font-family: 'Comfortaa', sans-serif;
+  }
+
+  .stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--dur) ease-in-out infinite;
+    opacity: 0;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: var(--brightness); }
+  }
+
+  .envelope-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: opacity 0.8s, transform 0.8s;
+  }
+
+  .envelope-screen.hidden {
+    opacity: 0;
+    transform: scale(0.9);
+    pointer-events: none;
+  }
+
+  .envelope {
+    width: 220px;
+    height: 160px;
+    position: relative;
+    cursor: pointer;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .envelope:hover { transform: scale(1.08); }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .envelope-body {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #e88ca5, #d4738a);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(232, 140, 165, 0.3);
+  }
+
+  .envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-top: 90px solid #f0a0b8;
+    border-radius: 8px 8px 0 0;
+    transform-origin: top;
+    transition: transform 0.6s ease;
+  }
+
+  .envelope:hover .envelope-flap { transform: rotateX(40deg); }
+
+  .envelope-heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 36px;
+    z-index: 2;
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    15% { transform: translate(-50%, -50%) scale(1.15); }
+    30% { transform: translate(-50%, -50%) scale(1); }
+    45% { transform: translate(-50%, -50%) scale(1.1); }
+  }
+
+  .tap-text {
+    margin-top: 32px;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 14px;
+    letter-spacing: 2px;
+    animation: pulse 2s ease-in-out infinite;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
+
+  .letter-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s;
+    padding: 20px;
+  }
+
+  .letter-screen.visible {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .letter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .letter-line {
+    font-size: 28px;
+    font-weight: 600;
+    color: rgba(255, 220, 230, 0.92);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    transition: opacity 0.9s, transform 0.9s;
+  }
+
+  .letter-line.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .letter-line.big {
+    font-size: 42px;
+    font-weight: 700;
+    color: #f0a0b8;
+  }
+
+  .letter-line.signature {
+    font-size: 20px;
+    color: rgba(232, 140, 165, 0.5);
+    margin-top: 12px;
+  }
+
+  .floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  .floating-heart {
+    position: absolute;
+    animation: floatUp var(--dur) ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(0) rotate(0deg) scale(0.5); }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.3; }
+    100% { opacity: 0; transform: translateY(-100vh) rotate(var(--rot)) scale(1.2); }
+  }
+
+  .glow-orb {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232, 140, 165, 0.08), transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+
+  .glow-orb:nth-child(1) { top: 20%; left: 10%; }
+  .glow-orb:nth-child(2) { top: 60%; right: 5%; animation-delay: -3s; }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0); }
+    33% { transform: translate(30px, -20px); }
+    66% { transform: translate(-20px, 15px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="glow-orb"></div>
+<div class="glow-orb"></div>
+<div class="floating-hearts" id="hearts"></div>
+
+<div class="envelope-screen" id="envelopeScreen">
+  <div class="envelope" id="envelope">
+    <div class="envelope-body">
+      <div class="envelope-flap"></div>
+      <div class="envelope-heart">💌</div>
+    </div>
+  </div>
+  <div class="tap-text">отвори ме</div>
+</div>
+
+<div class="letter-screen" id="letterScreen">
+  <div class="letter">
+    <div class="letter-line big" data-delay="0">Обичам те, пате 🤍</div>
+    <div class="letter-line" data-delay="500">Липсваш ми.</div>
+    <div class="letter-line" data-delay="1000">С много обич,</div>
+    <div class="letter-line signature" data-delay="1500">Валери ❤️</div>
+  </div>
+</div>
+
+<script>
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.setProperty('--dur', (2 + Math.random() * 4) + 's');
+    s.style.setProperty('--brightness', (0.3 + Math.random() * 0.7));
+    s.style.animationDelay = (-Math.random() * 5) + 's';
+    s.style.width = s.style.height = (1 + Math.random() * 2) + 'px';
+    starsEl.appendChild(s);
+  }
+
+  const heartsEl = document.getElementById('hearts');
+  const heartEmojis = ['💕', '💗', '💖', '🩷', '🤍'];
+  let heartInterval;
+
+  function spawnHeart() {
+    const h = document.createElement('div');
+    h.className = 'floating-heart';
+    h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    h.style.left = (5 + Math.random() * 90) + '%';
+    h.style.bottom = '-20px';
+    h.style.setProperty('--dur', (4 + Math.random() * 4) + 's');
+    h.style.setProperty('--rot', (-40 + Math.random() * 80) + 'deg');
+    h.style.fontSize = (12 + Math.random() * 18) + 'px';
+    heartsEl.appendChild(h);
+    setTimeout(() => h.remove(), 8000);
+  }
+
+  document.getElementById('envelope').addEventListener('click', () => {
+    const envScreen = document.getElementById('envelopeScreen');
+    const envelope = document.querySelector('.envelope');
+    const flap = document.querySelector('.envelope-flap');
+    
+    // Open the flap
+    flap.style.transform = 'rotateX(180deg)';
+    document.querySelector('.tap-text').style.display = 'none';
+    
+    // After flap opens, slide envelope up and fade in letter
+    setTimeout(() => {
+      envelope.style.transition = 'transform 0.8s ease, opacity 0.8s ease';
+      envelope.style.transform = 'translateY(-120px) scale(0.7)';
+      envelope.style.opacity = '0.4';
+      envelope.style.animation = 'none';
+      
+      document.getElementById('letterScreen').classList.add('visible');
+      
+      document.querySelectorAll('.letter-line').forEach(line => {
+        setTimeout(() => line.classList.add('show'), parseInt(line.dataset.delay));
+      });
+
+      heartInterval = setInterval(spawnHeart, 400);
+      setTimeout(() => { clearInterval(heartInterval); heartInterval = setInterval(spawnHeart, 2000); }, 8000);
+    }, 600);
+  });
+</script>
+</body>
+</html>
